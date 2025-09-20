@@ -1,0 +1,9 @@
+Orchestration is the coordination and management of multiple computer systems, applications and/or services, stringing together multiple tasks in order 
+to execute a larger workflow or process.
+
+AWS CodePipeline is a continuous delivery service you can use to model, visualize, 
+and automate the steps required to release your software. You can quickly model and configure the different stages of a software release process. 
+CodePipeline automates the steps required to release your software changes continuously.
+
+In Ansible, tags are a powerful feature that allow you to run specific parts of your playbook rather than executing everything.
+This helps speed up execution and makes debugging or running targeted tasks much easier.

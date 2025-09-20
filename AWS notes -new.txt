@@ -1,0 +1,382 @@
+AWS( Amazon Web Services):
+
+AWS stands for Amazon Web Services. It's a cloud computing platform provided by Amazon that offers 
+a wide range of services businesses and developers can use over the internet. 
+Think of it as renting computing resources, instead of owning and maintaining physical servers.
+
+Key Features of AWS:
+---------------------
+Compute Power – Services like EC2 (Elastic Compute Cloud) let you run virtual machines in the cloud.
+Storage – Options like S3 (Simple Storage Service) and EBS (Elastic Block Store) provide scalable storage.
+Databases – Managed database services like RDS (Relational Database Service) and DynamoDB (NoSQL).
+Networking – Virtual networks, load balancers, and content delivery (e.g., CloudFront).
+Security & Identity – Services like IAM (Identity and Access Management) help control access to resources.
+Developer Tools – For CI/CD, monitoring, logging (e.g., CodePipeline, CloudWatch).
+
+Benefits:
+----------------------------
+Scalability: Easily scale up or down based on demand.
+Pay-as-you-go pricing: You only pay for what you use.
+Global infrastructure: AWS has data centers around the world.
+Reliability and security: High availability with built-in security features.
+
+AWS services:
+--------------
+Ec2 [Elactic Cloud Computing]:
+EC2 is one of the core services in AWS that allows you to run virtual servers (called instances) in the cloud. 
+These instances can host websites, run applications, or process large datasets — 
+essentially acting like traditional servers but with the scalability, flexibility, and pay-per-use pricing of cloud computing.
+
+Key Features of EC2:
+--------
+On-demand virtual machines with various CPU, memory, and storage configurations.
+Scalable — you can start with one instance and scale to thousands.
+Customizable — choose your operating system, networking, and security settings.
+Multiple purchasing options (On-Demand, Reserved, Spot, etc.).
+
+
+ECw2 Instance Types (Families)
+Instances are grouped into families based on their purpose:
+
+Family	          Optimized For	                Example Use Cases
+t (T2, T3, T4g)	  General-purpose burstable	Websites, dev/test, small apps
+m (M5, M6i, M7i)  General-purpose	        Application servers, databases
+c (C5, C6g, C7g)  Compute-optimized	        High-performance computing, batch processing
+r (R5, R6i)	  Memory-optimized	        In-memory databases, real-time big data
+x (X1, X2idn)	  Extra memory-optimized	SAP HANA, big memory analytics
+i (I4i)	          Storage-optimized (IOPS)	NoSQL DBs, data warehousing
+d (D3)	          Dense-storage	                Hadoop, file storage
+g / p / inf / trn Accelerated computing (GPU)	ML, AI, graphics, training models
+h1 / h2	          High-throughput storage	MapReduce, distributed file systems
+
+Hosting a website-
+------------
+Httpd--/var/www/html
+apache2- /var/www/html
+tomcat- /opt/tomcat/webapps
+
+VPC architecture:
+
+VPC (Virtual Private Cloud) Architecture refers to the setup and design of a logically isolated section of the cloud (e.g., AWS, GCP, Azure) 
+where you can launch resources in a virtual network that you define.
+
+VPC: A virtual network logically isolated from other networks in the cloud.
+     we define the IP address range (CIDR block), subnets, and routing.
+Subnets: Its a range of IP addresses 
+         Public Subnet: Connected to the internet via an Internet Gateway. Used for web servers, bastion hosts.
+         Private Subnet: No direct access to the internet. Used for databases, application servers.
+
+Internet Gateway (IGW): Enables communication between resources in your VPC and the internet.
+                        Attached to the VPC, and typically used by public subnets.
+NAT Gateway: Allows instances in private subnets to connect to the internet (e.g., to download patches)
+             but prevents inbound connections from the internet.
+             Placed in a public subnet.
+Route Tables:Control traffic flow between subnets and gateways within VPC.
+            Define how traffic is routed within the VPC.
+            Associated with subnets:
+                Public Subnet → Route to IGW
+                Private Subnet → Route to NAT Gateway
+Security Groups: Stateful firewalls attached to EC2 instances.
+Network ACLs (NACLs): Stateless firewalls controlling traffic at the subnet level.
+Security Groups / NACLs: Control access at the instance and subnet level.
+
+VPC limmitations:
+Rigion specific: lamda, vpc, ec2, rds
+zone specific--ebs, snapshots, subnets
+global-IAM, s3, security group, route 53, keppairs
+
+200 subnets per vpc
+50 security groups
+20 NACLs
+5 VPC per region
+1 internet gateway
+
+VPC peering:
+---------------
+VPC Peering is a network connection between two Virtual Private Clouds (VPCs) 
+that allows them to communicate with each other using private IP addresses — as if they were on the same network.
+It's used to securely connect different VPCs — either within the same AWS account, between accounts, or even across AWS regions.
+
+How it works?
+--------------
+Once a peering connection is created and accepted:
+Traffic between the VPCs is routed via private IP, not public internet.
+You must manually update route tables in both VPCs.
+Security groups and NACLs must also allow the traffic.
+
+VPC endpoints:
+
+What is a VPC Endpoint in AWS?
+A VPC Endpoint enables you to privately connect your VPC to AWS services without using the public internet, NAT, VPN, or a gateway. 
+It keeps your traffic within the AWS network, enhancing security, performance, and cost-efficiency.
+
+Load Balancer in AWS:
+Elastic Load Balancing (ELB) to automatically distribute incoming traffic across multiple targets (like EC2 instances, containers, or IPs) 
+— improving scalability, fault tolerance, and availability.
+
+Types of Load balancers:
+
+Application Load Balancer: It distributes web traffic based on content like URL path, host headers, query strings, or even HTTP headers.
+                            One ALB can route traffic to multiple backend groups based on rules.
+                             Key Components:
+                                1. Listeners:
+                                    A listener checks for connection requests using the protocol and port you configure.
+                                    Example: HTTPS:443, HTTP:80
+                                    Each listener has rules that define how to route traffic.
+                                2. Rules
+                                    Rules evaluate requests and route them to target groups.
+                                    Rule criteria can include: Host headers (e.g., api.example.com)
+                                                               Paths (e.g., /images/*)
+                                                               HTTP headers, methods, query strings, etc.
+                               3. Target Groups
+                                   Groups of resources (EC2 instances, IPs, Lambda functions) to which traffic is forwarded.
+                                   Health checks are performed on targets.
+                             use cases:
+                                   One ALB can front-end multiple backend apps using host/path rules.
+                                   Host-Based Routing
+                                      Route requests based on the host header in the request.
+                                      Example:
+                                       shop.example.com → shopping app
+                                       admin.example.com → admin dashboard
+                                   Route requests based on URL path.
+
+Classic load balancer: A Classic Load Balancer (CLB) is one of the Elastic Load Balancing (ELB) types offered by Amazon Web Services (AWS). 
+                       It was the first generation of AWS load balancers and has since been succeeded by Application Load Balancers (ALB) and Network Load Balancers (NLB),
+                       which provide more advanced features.
+                       use cases:
+                            1) You have legacy applications already running behind CLB.
+                            2) You need basic load balancing with minimal routing logic.
+
+Network Load Balancer: A Network Load Balancer (NLB) is one of the newer types of Elastic Load Balancers offered by AWS, 
+                       designed specifically for ultra-high performance, low latency, 
+                       and handling TCP/UDP/SSL traffic at Layer 4 (Transport Layer of the OSI model).  
+                       designed to handle millions of requests per second with extremely low latency.
+                       Each NLB gets a static IP per Availability Zone or you can assign an Elastic IP (EIP).
+                       Use cases:
+                             Gaming servers
+                             Real-time financial apps
+
+Gateway load balancer: A Gateway Load Balancer (GWLB) in AWS is a specialized type of load balancer designed to 
+                       deploy, scale, and manage third-party virtual appliances such as:Firewalls, Traffic analyzers
+
+Auto scalling in aws: Auto Scaling in AWS is a powerful feature that helps your applications maintain availability and performance 
+                      by automatically adjusting capacity based on traffic, demand, or policies you define.
+                      Auto Scaling in AWS refers to two main services:
+
+                      1. Amazon EC2 Auto Scaling
+                         Automatically adds/removes EC2 instances in an Auto Scaling Group (ASG).
+                         Ensures the number of instances matches the demand and maintains minimum/maximum thresholds.
+                     2. AWS Application Auto Scaling
+                           Extends auto scaling to other AWS resources like:
+                           ECS (containers)
+                           Lambda (provisioned concurrency)
+
+Amazon S3 Buckets: An Amazon S3 bucket is a container for storing objects (files) in the Amazon Simple Storage Service (S3) 
+                   it is a scalable, highly durable, and cost-effective object storage service provided by AWS.
+                   Key concepts:
+                      Buckets: A named container for storing S3 objects (files + metadata).
+                               Globally unique bucket name within AWS (e.g., my-company-files).
+                      Objects: The actual data you store (e.g., image, document, log file).
+
+                      usecases:
+
+                        Use Case	                 Example
+                        Static website hosting	         Store HTML/CSS/JS and serve via S3
+                        Media storage	                 Images, videos, PDFs, backups
+                        Log and event archiving	         Store AWS CloudTrail or app logs
+                        Data lake for analytics          Integrate with Athena, Glue, Redshift
+                        Software and firmware delivery	 Download endpoints for customers or IoT devices
+                        Backup and disaster recovery	 Store snapshots and archived data
+
+                       Security:
+
+                             Access Control:
+                                  Bucket Policies: JSON-based rules for access (allow/deny).
+                                  IAM Policies: Control user permissions.
+                                  ACLs (legacy): Less recommended; fine-grained access at object level.
+                             Public Access Block:
+                                  By default, S3 blocks public access unless explicitly allowed (recommended for security).
+
+Basic Structure of s3 bucket in AWS:
+
+    Bucket: Top-level container (like a folder) for storing data.
+    Object: The actual data (file) stored in the bucket.
+    Key: Unique identifier for each object (acts like the full path).
+    Version ID (optional): If versioning is enabled, each object can have multiple versions.
+    Metadata: Info about the object (e.g., content type, tags).
+    Storage Class: Defines durability & access frequency (e.g., Standard, Glacier, Intelligent-Tiering).
+
+S3 storage classes:
+
+ Scenario	                     Recommended Class
+Frequently accessed files	       S3 Standard (Frequently accessed data, 
+Unpredictable access patterns	       S3 Intelligent-Tiering (Unknown or changing access patterns)
+Backup or disaster recovery	       S3 Standard-IA(Infrequently accessed, but needed fast)
+Data that can tolerate AZ failure      S3 One Zone-IA(Infrequent access, less critical data)
+Archived logs with occasional access   S3 Glacier Instant (Archive data needing instant access)
+Cold archives accessed rarely	       S3 Glacier or Deep Archive (Rarely accessed, long-term archive)
+
+Lamda: AWS Lambda is a serverless compute service that lets you run code without provisioning or managing servers.
+       You simply upload your code, and Lambda runs it in response to events—automatically scaling 
+       and charging you only for the compute time you use.
+       Serverles : No server management required
+       Event-driven: Automatically triggered by events (e.g., file upload, HTTP request, database change)
+       Auto-scaling: Scales automatically based on demand
+       Pay-per-use: Charged only for time your code runs, in milliseconds
+       Short-lived tasks: Best for functions running under 15 minutes (max duration is 15 mins)
+
+  Use cases:
+
+     File processing: S3 → Process images, logs, etc.
+     Security alerts: CloudTrail → Respond to security events
+     Automation	CloudWatch Events → Scheduled taskss
+     Stop and start the instances for cost saving
+     taking the AMI of an instance as a disaster recovery
+
+Supported Languages:
+           Python, Node.js, Java, Go, Ruby, .NET, Custom runtimes via Docker (e.g., Rust, PHP)
+
+Benefits
+✅ No infrastructure to manage
+✅ Automatically scales with load
+✅ Integrated with most AWS services
+✅ Cost-effective for infrequent or short tasks
+✅ Great for microservices and event-driven apps
+
+Route 53: Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service offered by AWS. 
+         It's designed to give developers and businesses an extremely reliable 
+         and cost-effective way to route end users to applications by:
+                                                                    Translating domain names into IP addresses (DNS)
+                                                                    Acting as a domain registrar Performing health checks 
+                                                                    and routing decisions
+       DNS Service: Converts domain names like example.com into IP addresses
+       Domain Registration: Buy and manage domain names directly in Route 53
+       Health Checks:Monitor resources and route traffic only to healthy endpoints
+
+Elastic beanstack: AWS Elastic Beanstalk is a Platform-as-a-Service (PaaS) offering from AWS that makes it easy to 
+                   deploy, manage, and scale web applications and services.
+                   Elastic Beanstalk Handles Launches EC2 instances, Sets up Load Balancer, Auto Scaling Group, Security Groups
+                   Deploys your app to instances, Sets up logging and monitoring.
+
+CodeDeploy: AWS CodeDeploy is a fully managed service that automates code deployments to Amazon EC2, Lambda,
+            ECS,and on-premise servers.
+
+Amazon SNS: Amazon SNS (Simple Notification Service) is a fully managed pub/sub messaging service from AWS 
+            that enables communication between services.
+            It allows you to send messages to multiple subscribers such as email, SMS.
+
+RDS(Relational Database Service):
+            Amazon RDS (Relational Database Service) is a fully managed service by AWS that makes it easy to set up, operate,
+            and scale relational databases in the cloud. 
+ 
+IAM( Identity and Access Management): IAM in AWS is the security service that controls who can access your AWS resources, 
+                                      what actions they can perform, and under what conditions.
+                                      Users: Represents a single person or application
+                                      Groups: Collection of users with common permissions
+                                      Roles: Temporary access for users/services (e.g., EC2, Lambda)
+                                      Policies: JSON(Javascript object notification)-based rules that define permissions
+
+CloudWatch:AWS CloudWatch is a monitoring service. It lets you:
+          Collect metrics (e.g., CPU usage, error rates)
+          Monitor logs (e.g., from CloudTrail, Lambda, EC2, etc.)
+          Create alarms (e.., notify if suspicious activity is detected)
+          Set dashboards for visual monitoring
+
+
+CLoudTrail: AWS CloudTrail is a service from Amazon Web Services that enables risk auditing of your AWS account.
+            giving you visibility into user activity, including:
+            Who made the request (user or service)
+            What action was taken (API call)
+            When it occurred (timestamp)
+            From where (source IP address)
+            What resources were affected
+
+CodeCommit: A Managed Git Repository Service
+            CodeCommit is AWS’s fully managed source control service that hosts Git repositories. 
+            It's similar to GitHub or GitLab but integrated directly with AWS services and IAM.
+
+Volumes: A volume is a block-level storage device that you can attach to EC2 instances.
+        Think of it like a virtual hard drive — you can mount it, format it, and store files just like on a traditional disk.
+ Types of volumes:
+    EBS: (Elastic Block Storage)
+       Amazon EBS is AWS’s block-level storage service used primarily with EC2 instances. 
+       Think of it as a durable, high-performance virtual disk that your EC2 instance can mount 
+       and use just like a physical hard drive.
+       You can attach one volume to one EC2 instance
+Types of EBS:
+   🔹 1. gp3 (General Purpose SSD) — Recommended Default
+         Best for: Boot volumes, web servers, development environments, small to medium databases
+   🔹 2. gp2 (General Purpose SSD) 
+         Best for: Older general-purpose workloads
+   🔹 3. io2 / io1 (Provisioned IOPS SSD)
+         Best for: Mission-critical, high-performance databases (e.g., SQL, Oracle, MongoDB)
+   🔹 4. st1 (Throughput-Optimized HDD)
+         Best for: Big data, log processing, data warehouses, streaming workloads
+   🔹 5. sc1 (Cold HDD)
+         Best for: Infrequent access, archives, backup storage
+
+EFS:(Elastic File Storage)
+     Amazon EFS is a fully managed, scalable, shared file system 
+     that you can mount from multiple EC2 instances or containers at the same time. 
+     ✅ Use EFS when you need:
+         Shared file storage across EC2s or containers
+         Easy integration with EKS, ECS, Lambda (via EFS access points)  
+
+Snapshots: An EBS Snapshot is a point-in-time backup of an Amazon EBS volume.
+           Can create new EBS volumes from snapshots in the same or different AZ. 
+           Can copy snapshots to other regions for disaster recovery. 
+     
+AMI (Amazon Machine Image): An AMI is a pre-configured virtual machine image used to launch EC2 instances. 
+                            It contains all the information needed to start an instance: 
+                            the operating system, application server, applications, and configurations.
+             A template that contains:
+                 OS (Linux, Windows, etc.)
+                 Application software and settings
+                 Launch permissions
+                 Block device mappings (EBS volumes, ephemeral store)
+                 Used to create EC2 instances quickly with a known state.
+                 AMIs enable fast, consistent, repeatable deployment of instances.
+
+AWS WAF (Web Application Firewall):AWS WAF is a web application firewall that helps you protect your web applications 
+                                   from common web exploits and malicious traffic, 
+                                   such as SQL injection, cross-site scripting (XSS), bots, and DDoS attacks.
+                                   Rule-based protection: Write custom rules or use managed rule sets
+
+
+        
+tar -xzvf filename creation of tar file
+tar -cvf ---tar file creation
+cd /var/lib/cloud/instances---user data will reside in this folder
+
+webserver-static server, doesnt execute 
+application server-
+
+Difference between CPU utilization and load average
+
+CPU utilization tells you how much of your CPU's processing power is being used at a given time. 
+Load average measures the average number of processes waiting for CPU time            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

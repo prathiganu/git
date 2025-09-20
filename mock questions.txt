@@ -1,0 +1,30 @@
+why we call ansible as idempotent?
+=============================
+ 
+Ansible is idempotent because it checks the current state of a system before making changes.
+Suppose you have a playbook that installs nginx:
+If nginx is already installed, Ansible does nothing.
+If it’s not installed, Ansible installs it.
+No matter how many times you run the playbook, the system ends up in the same state — nginx installed.
+
+Fault tolarance in Database:
+=============================
+Multi-AZ (Availability Zone) Deployments:
+
+AWS deploys replicas across multiple Availability Zones (AZs).
+If one AZ fails, the database can automatically failover to a healthy replica in another AZ.
+Services like Amazon RDS and Amazon Aurora use this.
+
+Automated Backups and Snapshots:
+Allows recovery from failures or data corruption.
+Snapshots can be stored in Amazon S3 for durability.
+
+Automatic Failover:
+In case of a failure, AWS automatically promotes a replica to be the new primary with minimal downtime.
+
+https://docs.google.com/document/d/1A44v9e1STPA0bbZFBkpolmg852-iwl40UXjpKJjtT4E/edit?usp=sharing
+
+
+
+
+
